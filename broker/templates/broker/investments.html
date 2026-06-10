@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+{% load static %}
+{%  block content %}
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Tesla XTeam FX Trade</title>
+
+        <!-- Favicon -->
+                    <link rel="icon" type="image/x-icon" href="{% static 'storage/settings/nD0jqatt0igD7oF7VC4CdsckD2tbSAV47lXUHebb.png' %}">
+        
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700&display=swap" rel="stylesheet" />
+
+        <!-- Lucide Icons -->
+        <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+        <!-- Scripts -->
+        <link rel="preload" as="style" href="{% static 'build/assets/app-1OgqAOn0.css' %}" /><link rel="modulepreload" as="script" href="{% static 'build/assets/app-FoMq_5CK.js' %}" /><link rel="stylesheet" href="{% static 'build/assets/app-1OgqAOn0.css' %}" /><script type="module" src="{% static 'build/assets/app-FoMq_5CK.js' %}"></script>        
+        <script>
+            function toggleSidebar() {
+                const sidebar = document.getElementById('sidebar');
+                const overlay = document.getElementById('sidebar-overlay');
+                const isOpen = sidebar.classList.contains('translate-x-0');
+                
+                if (isOpen) {
+                    sidebar.classList.remove('translate-x-0');
+                    sidebar.classList.add('-translate-x-full');
+                    overlay.classList.add('hidden');
+                } else {
+                    sidebar.classList.remove('-translate-x-full');
+                    sidebar.classList.add('translate-x-0');
+                    overlay.classList.remove('hidden');
+                }
+            }
+
+        </script>
+    </head>
+    <body class="font-sans antialiased bg-white">
+        <div class="min-h-screen flex">
+            <!-- Mobile Sidebar Overlay -->
+            <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-[9998] lg:hidden hidden" onclick="toggleSidebar()"></div>
+            
+            <!-- Enhanced Sidebar -->
+            <div id="sidebar" class="fixed inset-y-0 left-0 z-[9999] w-72 bg-black shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out lg:translate-x-0">
+                <div class="flex flex-col h-full">
+                    <!-- Enhanced Logo Section -->
+                    <div class="flex items-center justify-between h-16 px-6 border-b border-gray-800">
+                        <div class="flex items-center">
+                                                            <img src="{% static 'storage/settings/hhb7Yj6zdj7QzEXWiKRVvkjJznru8eGnB5wKm2Ue.svg' %}" alt="Tesla XTeam FX Trade" class="h-6 w-auto mr-3 filter brightness-0 invert">
+                                                    </div>
+                        <button onclick="toggleSidebar()" class="lg:hidden text-gray-400 hover:text-white p-1.5 rounded-md hover:bg-gray-800">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Enhanced User Profile Section -->
+                    <div class="px-6 py-4 border-b border-gray-800">
+                        <div class="flex items-center space-x-3">
+                            <div class="relative">
+                                <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl flex items-center justify-center">
+                                                                            <span class="text-white font-medium text-sm">K</span>
+                                                                    </div>
+                                <!-- KYC Status Badge -->
+                                                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-white truncate">{{user.first_name}} {{user.last_name}}</p>
+                                <p class="text-xs text-gray-400 truncate">{{user.email}}</p>
+                                <div class="flex items-center mt-1">
+                                                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-900 text-gray-300">
+                                            <i data-lucide="user" class="w-3 h-3 mr-1"></i>
+                                            KYC Not Submitted
+                                        </span>
+                                                                    </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enhanced Navigation -->
+                    <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
+                        <!-- Dashboard -->
+                        <a href="{% url 'dashboard' %}" 
+                           class="group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 text-gray-300 hover:bg-gray-800 hover:text-white">
+                            <i data-lucide="layout-dashboard" class="w-4 h-4 mr-3 text-gray-400"></i>
+                            <span>Dashboard</span>
+                        </a>
+
+                        <!-- Wallet -->
+                        <a href="{% url 'wallet' %}" 
+                           class="group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 text-gray-300 hover:bg-gray-800 hover:text-white">
+                            <i data-lucide="wallet" class="w-4 h-4 mr-3 text-gray-400"></i>
+                            <span>Wallet</span>
+                        </a>
+
+                        <!-- Investments -->
+                        <a href="{% url 'investments' %}" 
+                           class="group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 bg-white text-black">
+                            <i data-lucide="trending-up" class="w-4 h-4 mr-3 text-black"></i>
+                            <span>Investments</span>
+                        </a>
+
+                        <!-- Crypto -->
+                        <a href="{% url 'crypto' %}" 
+                           class="group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 text-gray-300 hover:bg-gray-800 hover:text-white">
+                            <i data-lucide="bitcoin" class="w-4 h-4 mr-3 text-gray-400"></i>
+                            <span>Crypto</span>
+                        </a>
+
+                        <!-- Portfolio -->
+                        <a href="{% url 'portfolio' %}" 
+                           class="group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 text-gray-300 hover:bg-gray-800 hover:text-white">
+                            <i data-lucide="pie-chart" class="w-4 h-4 mr-3 text-gray-400"></i>
+                            <span>Portfolio</span>
+                        </a>
+
+                        <!-- Investment Dashboard -->
+                        <a href="{% url 'investment' %}" 
+                           class="group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 text-gray-300 hover:bg-gray-800 hover:text-white">
+                            <i data-lucide="bar-chart-3" class="w-4 h-4 mr-3 text-gray-400"></i>
+                            <span>Investment Dashboard</span>
+                        </a>
+
+                        <!-- Browse Cars -->
+                        <a href="{% url 'cars' %}" 
+                           class="group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 text-gray-300 hover:bg-gray-800 hover:text-white">
+                            <i data-lucide="car" class="w-4 h-4 mr-3 text-gray-400"></i>
+                            <span>Inventory</span>
+                        </a>
+
+                        <!-- Purchase History -->
+                        <a href="{% url 'history' %}" 
+                           class="group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 text-gray-300 hover:bg-gray-800 hover:text-white">
+                            <i data-lucide="receipt" class="w-4 h-4 mr-3 text-gray-400"></i>
+                            <span>Orders</span>
+                        </a>
+
+                        <!-- Profile -->
+                        <a href="{% url 'profile' %}" 
+                           class="group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 text-gray-300 hover:bg-gray-800 hover:text-white">
+                            <i data-lucide="user" class="w-4 h-4 mr-3 text-gray-400"></i>
+                            <span>Account</span>
+                        </a>
+
+                        <!-- KYC Verification -->
+                        <a href="{% url 'kyc' %}" 
+                           class="group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 text-gray-300 hover:bg-gray-800 hover:text-white">
+                            <i data-lucide="shield-check" class="w-4 h-4 mr-3 text-gray-400"></i>
+                            <span>KYC Verification</span>
+                        </a>
+
+                        <!-- Divider -->
+                        <div class="border-t border-gray-800 pt-4 mt-4">
+                            <!-- Support -->
+                            <a href="{% url 'support' %}" 
+                               class="group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white transition-all duration-200">
+                                <i data-lucide="help-circle" class="w-4 h-4 mr-3 text-gray-400"></i>
+                                <span>Support</span>
+                            </a>
+                        </div>
+                    </nav>
+
+                    <!-- Enhanced User Menu -->
+                    <div class="p-4 border-t border-gray-800">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-300">Logout</span>
+                            <form method="POST" action="{% url 'logout' %}" class="inline">
+                                <input type="hidden" name="_token" value="DsK5U9ljdSn3kwM9wtSVM3N7CxYJzUkLgFRXmC8h" autocomplete="off">                                <button type="submit" class="flex items-center text-sm font-medium text-red-400 hover:text-red-300 transition-colors p-2 rounded-lg hover:bg-gray-800" title="Sign Out">
+                                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-1 flex flex-col overflow-hidden lg:ml-72">
+                <!-- Enhanced Top Bar -->
+                <header class="bg-white border-b border-gray-200">
+                    <div class="flex items-center justify-between px-6 py-3">
+                        <div class="flex items-center">
+                            <button onclick="toggleSidebar()" class="lg:hidden text-gray-500 hover:text-gray-700 p-1.5 rounded-md hover:bg-gray-100 mr-3">
+                                <i data-lucide="menu" class="w-5 h-5"></i>
+                            </button>
+                                                            <div class="font-light text-lg text-black">
+                                    Investment Plans
+                                </div>
+                                                    </div>
+
+                        <!-- Enhanced Right side with notifications -->
+                        <div class="flex items-center space-x-3">
+                            <!-- Impersonation Stop Button -->
+                                                        
+                            <!-- Notifications -->
+                            <div class="relative">
+                                <button onclick="toggleNotifications()" class="relative p-2 text-gray-500 hover:text-gray-700 rounded-md hover:bg-gray-100">
+                                    <i data-lucide="bell" class="w-5 h-5"></i>
+                                    <!-- Notification badge -->
+                                    <span id="notification-badge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center hidden">0</span>
+                                </button>
+
+                                <!-- Enhanced Notifications Dropdown -->
+                                <div id="notifications-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
+                                    <div class="p-3 border-b border-gray-200">
+                                        <div class="flex items-center justify-between">
+                                            <h3 class="text-sm font-medium text-black">Notifications</h3>
+                                            <button onclick="markAllNotificationsAsRead()" class="text-xs text-gray-500 hover:text-gray-700">Mark all read</button>
+                                        </div>
+                                    </div>
+                                    <div id="notifications-list" class="max-h-64 overflow-y-auto">
+                                        <!-- Notifications will be loaded here dynamically -->
+                                        <div class="p-3 text-center">
+                                            <div class="w-6 h-6 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                                <i data-lucide="loader-2" class="w-3 h-3 text-gray-400 animate-spin"></i>
+                                            </div>
+                                            <p class="text-xs text-gray-500">Loading notifications...</p>
+                                        </div>
+                                    </div>
+                                    <div class="p-3 border-t border-gray-200">
+                                        <a href="#" class="text-xs text-black hover:text-gray-600 font-medium">View all notifications</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Enhanced Flash Messages -->
+                
+                
+                
+                
+                <!-- Page Content -->
+                <main class="flex-1 overflow-y-auto p-6 bg-white pb-20 lg:pb-6">
+                    <div class="max-w-7xl mx-auto">
+        <!-- Enhanced Header -->
+        <div class="bg-gradient-to-br from-black via-gray-900 to-gray-800 rounded-2xl p-6 mb-6 text-white relative overflow-hidden">
+            <!-- Background Pattern -->
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-0 right-0 w-48 h-48 bg-white rounded-full -translate-y-24 translate-x-24"></div>
+                <div class="absolute bottom-0 left-0 w-24 h-24 bg-white rounded-full translate-y-12 -translate-x-12"></div>
+            </div>
+            
+            <div class="relative z-10">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                    <div class="mb-4 lg:mb-0 lg:flex-1">
+                        <h1 class="text-xl font-light mb-1">Investment Plans</h1>
+                        <p class="text-gray-300 text-sm">Discover and invest in diversified portfolios designed for growth</p>
+                    </div>
+                    
+                    <!-- Enhanced Stats Card -->
+                    <div class="bg-white bg-opacity-15 backdrop-blur-xl rounded-xl p-4 border border-white border-opacity-20 shadow-xl lg:w-80">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <p class="text-xs text-gray-300 mb-1">Available Plans</p>
+                                <p class="text-lg font-light">10</p>
+                            </div>
+                            <div class="w-10 h-10 flex items-center justify-center">
+                                <i data-lucide="trending-up" class="w-5 h-5 text-white"></i>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4 text-xs">
+                            <div class="flex-1 text-center">
+                                <p class="text-gray-300">Categories</p>
+                                <p class="text-white font-medium">6</p>
+                            </div>
+                            <div class="flex-1 text-center">
+                                <p class="text-gray-300">Featured</p>
+                                <p class="text-white font-medium">3</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Collapsible Search and Filters -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+            <div class="p-4">
+                <button type="button" 
+                        onclick="toggleFilters()" 
+                        class="flex items-center justify-between w-full text-left">
+                    <div class="flex items-center">
+                        <i data-lucide="filter" class="w-4 h-4 text-gray-600 mr-2"></i>
+                        <span class="text-sm font-medium text-black">Search & Filters</span>
+                    </div>
+                    <i data-lucide="chevron-down" id="filterIcon" class="w-4 h-4 text-gray-600 transition-transform duration-200"></i>
+                </button>
+            </div>
+            
+            <div id="filterSection" class="hidden border-t border-gray-100">
+                <form method="GET" class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <!-- Search -->
+                        <div class="md:col-span-2">
+                            <label for="search" class="block text-sm font-medium text-gray-700 mb-2">Search Plans</label>
+                            <div class="relative">
+                                <i data-lucide="search" class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+                                <input type="text" 
+                                       id="search" 
+                                       name="search" 
+                                       value=""
+                                       class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent transition-colors duration-200"
+                                       placeholder="Search by name, category, or description">
+                            </div>
+                        </div>
+
+                        <!-- Category Filter -->
+                        <div>
+                            <label for="category" class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                            <select id="category" name="category" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent transition-colors duration-200">
+                                <option value="">All Categories</option>
+                                                                    <option value="Conservative" >Conservative</option>
+                                                                    <option value="Income" >Income</option>
+                                                                    <option value="Balanced" >Balanced</option>
+                                                                    <option value="Tesla-Focused" >Tesla-Focused</option>
+                                                                    <option value="Growth" >Growth</option>
+                                                                    <option value="ESG" >ESG</option>
+                                                            </select>
+                        </div>
+
+                        <!-- Risk Level Filter -->
+                        <div>
+                            <label for="risk_level" class="block text-sm font-medium text-gray-700 mb-2">Risk Level</label>
+                            <select id="risk_level" name="risk_level" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent transition-colors duration-200">
+                                <option value="">All Risk Levels</option>
+                                <option value="conservative" >Conservative</option>
+                                <option value="moderate" >Moderate</option>
+                                <option value="aggressive" >Aggressive</option>
+                            </select>
+                        </div>
+
+                        <!-- Sort By -->
+                        <div>
+                            <label for="sort" class="block text-sm font-medium text-gray-700 mb-2">Sort By</label>
+                            <select id="sort" name="sort" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent transition-colors duration-200">
+                                <option value="name" >Name A-Z</option>
+                                <option value="performance" >Best Performance</option>
+                                <option value="nav" >Lowest NAV</option>
+                                <option value="risk" >Risk Level</option>
+                            </select>
+                        </div>
+
+                        <!-- Filter Buttons -->
+                        <div class="md:col-span-4 flex space-x-3">
+                            <button type="submit" class="px-4 py-2 bg-black text-white text-sm font-medium rounded-lg hover:bg-gray-800 transition-colors duration-200 flex items-center">
+                                <i data-lucide="filter" class="w-4 h-4 mr-2"></i>
+                                Apply Filters
+                            </button>
+                            <a href="{% url 'deposit' %}" class="px-4 py-2 border border-gray-300 text-black text-sm font-medium rounded-lg hover:bg-gray-50 transition-colors duration-200 flex items-center">
+                                <i data-lucide="refresh-cw" class="w-4 h-4 mr-2"></i>
+                                Clear Filters
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Enhanced Featured Plans -->
+                <div class="mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-light text-black">Featured Plans</h2>
+                <a href="#" class="text-xs text-black hover:text-gray-600 transition-colors duration-200 font-medium">
+                    View All Featured
+                    <i data-lucide="arrow-right" class="w-3 h-3 inline ml-1"></i>
+                </a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <div class="group bg-white rounded-xl p-5 shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 hover:scale-105 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex-1">
+                                <h3 class="font-medium text-black text-lg mb-1">Tesla Growth Fund</h3>
+                                <p class="text-sm text-gray-600">Tesla-Focused</p>
+                            </div>
+                            <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                High
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-3 mb-4">
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-500">Current NAV:</span>
+                                <span class="text-sm font-medium text-black">$900,000.0000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-500">1Y Return:</span>
+                                <span class="text-sm font-medium text-green-600">
+                                    +28.57%
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-500">Min Investment:</span>
+                                <span class="text-sm font-medium text-black">$100.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <a href="{% url 'deposit' %}" class="flex items-center text-blue-600 text-xs font-medium hover:text-blue-800 transition-colors duration-200">
+                                <span>View Details</span>
+                                <i data-lucide="arrow-right" class="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform duration-200"></i>
+                            </a>
+                            <a href="{% url 'deposit' %}" class="px-3 py-1 bg-black text-white text-xs font-medium rounded-lg hover:bg-gray-800 transition-colors duration-200">
+                                Invest Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                                <div class="group bg-white rounded-xl p-5 shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 hover:scale-105 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex-1">
+                                <h3 class="font-medium text-black text-lg mb-1">Sustainable Energy ETF</h3>
+                                <p class="text-sm text-gray-600">ESG</p>
+                            </div>
+                            <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                Medium
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-3 mb-4">
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-500">Current NAV:</span>
+                                <span class="text-sm font-medium text-black">$18.7500</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-500">1Y Return:</span>
+                                <span class="text-sm font-medium text-green-600">
+                                    +0.00%
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-500">Min Investment:</span>
+                                <span class="text-sm font-medium text-black">$50.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <a href="{% url 'deposit' %}" class="flex items-center text-blue-600 text-xs font-medium hover:text-blue-800 transition-colors duration-200">
+                                <span>View Details</span>
+                                <i data-lucide="arrow-right" class="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform duration-200"></i>
+                            </a>
+                            <a href="{% url 'deposit' %}" class="px-3 py-1 bg-black text-white text-xs font-medium rounded-lg hover:bg-gray-800 transition-colors duration-200">
+                                Invest Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                                <div class="group bg-white rounded-xl p-5 shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 hover:scale-105 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex-1">
+                                <h3 class="font-medium text-black text-lg mb-1">Aggressive Growth Fund</h3>
+                                <p class="text-sm text-gray-600">Growth</p>
+                            </div>
+                            <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                High
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-3 mb-4">
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-500">Current NAV:</span>
+                                <span class="text-sm font-medium text-black">$30.4560</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-500">1Y Return:</span>
+                                <span class="text-sm font-medium text-green-600">
+                                    +0.00%
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-500">Min Investment:</span>
+                                <span class="text-sm font-medium text-black">$200.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <a href="{% url 'deposit' %}" class="flex items-center text-blue-600 text-xs font-medium hover:text-blue-800 transition-colors duration-200">
+                                <span>View Details</span>
+                                <i data-lucide="arrow-right" class="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform duration-200"></i>
+                            </a>
+                            <a href="{% url 'deposit' %}" class="px-3 py-1 bg-black text-white text-xs font-medium rounded-lg hover:bg-gray-800 transition-colors duration-200">
+                                Invest Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                            </div>
+            
+            <!-- Featured Plans Pagination -->
+                    </div>
+        
+        <!-- Enhanced All Plans -->
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 class="text-lg font-light text-black mb-1">All Investment Plans</h3>
+                    <p class="text-xs text-gray-500">Showing 9 of 10 plans</p>
+                </div>
+            </div>
+            
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                        <div class="group bg-gray-50 rounded-lg p-4 hover:bg-gray-100 transition-all duration-300">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex-1">
+                                <h4 class="font-medium text-black text-sm mb-1">Aggressive Growth Fund</h4>
+                                <p class="text-xs text-gray-600">Growth</p>
+                            </div>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                High
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-2 mb-3">
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">NAV:</span>
+                                <span class="text-xs font-medium text-black">$30.4560</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Return:</span>
+                                <span class="text-xs font-medium text-green-600">
+                                    +0.00%
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Min:</span>
+                                <span class="text-xs font-medium text-black">$200</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <a href="{% url 'deposit' %}" class="text-xs text-blue-600 hover:text-blue-800 transition-colors duration-200">
+                                View Details
+                            </a>
+                            <a href="{% url 'deposit' %}" class="px-2 py-1 bg-black text-white text-xs font-medium rounded transition-colors duration-200 hover:bg-gray-800">
+                                Invest
+                            </a>
+                        </div>
+                    </div>
+                                        <div class="group bg-gray-50 rounded-lg p-4 hover:bg-gray-100 transition-all duration-300">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex-1">
+                                <h4 class="font-medium text-black text-sm mb-1">Conservative Bond Fund</h4>
+                                <p class="text-xs text-gray-600">Conservative</p>
+                            </div>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                Low
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-2 mb-3">
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">NAV:</span>
+                                <span class="text-xs font-medium text-black">$10.4500</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Return:</span>
+                                <span class="text-xs font-medium text-green-600">
+                                    +0.00%
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Min:</span>
+                                <span class="text-xs font-medium text-black">$750</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <a href="{% url 'deposit' %}" class="text-xs text-blue-600 hover:text-blue-800 transition-colors duration-200">
+                                View Details
+                            </a>
+                            <a href="{% url 'deposit' %}" class="px-2 py-1 bg-black text-white text-xs font-medium rounded transition-colors duration-200 hover:bg-gray-800">
+                                Invest
+                            </a>
+                        </div>
+                    </div>
+                                        <div class="group bg-gray-50 rounded-lg p-4 hover:bg-gray-100 transition-all duration-300">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex-1">
+                                <h4 class="font-medium text-black text-sm mb-1">Conservative Income Fund</h4>
+                                <p class="text-xs text-gray-600">Income</p>
+                            </div>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                Low
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-2 mb-3">
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">NAV:</span>
+                                <span class="text-xs font-medium text-black">$12.8000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Return:</span>
+                                <span class="text-xs font-medium text-green-600">
+                                    +0.00%
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Min:</span>
+                                <span class="text-xs font-medium text-black">$500</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <a href="{% url 'deposit' %}" class="text-xs text-blue-600 hover:text-blue-800 transition-colors duration-200">
+                                View Details
+                            </a>
+                            <a href="{% url 'deposit' %}" class="px-2 py-1 bg-black text-white text-xs font-medium rounded transition-colors duration-200 hover:bg-gray-800">
+                                Invest
+                            </a>
+                        </div>
+                    </div>
+                                        <div class="group bg-gray-50 rounded-lg p-4 hover:bg-gray-100 transition-all duration-300">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex-1">
+                                <h4 class="font-medium text-black text-sm mb-1">Dividend Income Fund</h4>
+                                <p class="text-xs text-gray-600">Income</p>
+                            </div>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                Medium
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-2 mb-3">
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">NAV:</span>
+                                <span class="text-xs font-medium text-black">$14.6000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Return:</span>
+                                <span class="text-xs font-medium text-green-600">
+                                    +0.00%
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Min:</span>
+                                <span class="text-xs font-medium text-black">$1,000</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <a href="{% url 'deposit' %}" class="text-xs text-blue-600 hover:text-blue-800 transition-colors duration-200">
+                                View Details
+                            </a>
+                            <a href="{% url 'investments' %}'" class="px-2 py-1 bg-black text-white text-xs font-medium rounded transition-colors duration-200 hover:bg-gray-800">
+                                Invest
+                            </a>
+                        </div>
+                    </div>
+                                        <div class="group bg-gray-50 rounded-lg p-4 hover:bg-gray-100 transition-all duration-300">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex-1">
+                                <h4 class="font-medium text-black text-sm mb-1">ESG Balanced Fund</h4>
+                                <p class="text-xs text-gray-600">Balanced</p>
+                            </div>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                Medium
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-2 mb-3">
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">NAV:</span>
+                                <span class="text-xs font-medium text-black">$22.1500</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Return:</span>
+                                <span class="text-xs font-medium text-green-600">
+                                    +0.00%
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Min:</span>
+                                <span class="text-xs font-medium text-black">$150</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <a href="{% url 'deposit' %}" class="text-xs text-blue-600 hover:text-blue-800 transition-colors duration-200">
+                                View Details
+                            </a>
+                            <a href="{% url 'deposit' %}" class="px-2 py-1 bg-black text-white text-xs font-medium rounded transition-colors duration-200 hover:bg-gray-800">
+                                Invest
+                            </a>
+                        </div>
+                    </div>
+                                        <div class="group bg-gray-50 rounded-lg p-4 hover:bg-gray-100 transition-all duration-300">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex-1">
+                                <h4 class="font-medium text-black text-sm mb-1">Global Growth Fund</h4>
+                                <p class="text-xs text-gray-600">Growth</p>
+                            </div>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                Medium
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-2 mb-3">
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">NAV:</span>
+                                <span class="text-xs font-medium text-black">$19.8000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Return:</span>
+                                <span class="text-xs font-medium text-green-600">
+                                    +0.00%
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Min:</span>
+                                <span class="text-xs font-medium text-black">$400</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <a href="{% url 'deposit' %}" class="text-xs text-blue-600 hover:text-blue-800 transition-colors duration-200">
+                                View Details
+                            </a>
+                            <a href="{% url 'deposit' %}" class="px-2 py-1 bg-black text-white text-xs font-medium rounded transition-colors duration-200 hover:bg-gray-800">
+                                Invest
+                            </a>
+                        </div>
+                    </div>
+                                        <div class="group bg-gray-50 rounded-lg p-4 hover:bg-gray-100 transition-all duration-300">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex-1">
+                                <h4 class="font-medium text-black text-sm mb-1">Sustainable Energy ETF</h4>
+                                <p class="text-xs text-gray-600">ESG</p>
+                            </div>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                Medium
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-2 mb-3">
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">NAV:</span>
+                                <span class="text-xs font-medium text-black">$18.7500</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Return:</span>
+                                <span class="text-xs font-medium text-green-600">
+                                    +0.00%
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Min:</span>
+                                <span class="text-xs font-medium text-black">$50</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <a href="{% url 'deposit' %}" class="text-xs text-blue-600 hover:text-blue-800 transition-colors duration-200">
+                                View Details
+                            </a>
+                            <a href="{% url 'deposit' %}" class="px-2 py-1 bg-black text-white text-xs font-medium rounded transition-colors duration-200 hover:bg-gray-800">
+                                Invest
+                            </a>
+                        </div>
+                    </div>
+                                        <div class="group bg-gray-50 rounded-lg p-4 hover:bg-gray-100 transition-all duration-300">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex-1">
+                                <h4 class="font-medium text-black text-sm mb-1">Tesla Growth Fund</h4>
+                                <p class="text-xs text-gray-600">Tesla-Focused</p>
+                            </div>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                High
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-2 mb-3">
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">NAV:</span>
+                                <span class="text-xs font-medium text-black">$900,000.0000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Return:</span>
+                                <span class="text-xs font-medium text-green-600">
+                                    +28.57%
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Min:</span>
+                                <span class="text-xs font-medium text-black">$100</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <a href="{% url 'deposit' %}" class="text-xs text-blue-600 hover:text-blue-800 transition-colors duration-200">
+                                View Details
+                            </a>
+                            <a href="{% url 'deposit' %}" class="px-2 py-1 bg-black text-white text-xs font-medium rounded transition-colors duration-200 hover:bg-gray-800">
+                                Invest
+                            </a>
+                        </div>
+                    </div>
+                                        <div class="group bg-gray-50 rounded-lg p-4 hover:bg-gray-100 transition-all duration-300">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex-1">
+                                <h4 class="font-medium text-black text-sm mb-1">Tesla Retirement Fund</h4>
+                                <p class="text-xs text-gray-600">Conservative</p>
+                            </div>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                Low
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-2 mb-3">
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">NAV:</span>
+                                <span class="text-xs font-medium text-black">$15.2000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Return:</span>
+                                <span class="text-xs font-medium text-green-600">
+                                    +0.00%
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-gray-500">Min:</span>
+                                <span class="text-xs font-medium text-black">$250</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <a href="{% url 'deposit' %}" class="text-xs text-blue-600 hover:text-blue-800 transition-colors duration-200">
+                                View Details
+                            </a>
+                            <a href="{% url 'deposit' %}" class="px-2 py-1 bg-black text-white text-xs font-medium rounded transition-colors duration-200 hover:bg-gray-800">
+                                Invest
+                            </a>
+                        </div>
+                    </div>
+                                    </div>
+
+                <!-- Pagination -->
+                <div class="mt-6">
+                    <nav role="navigation" aria-label="Pagination Navigation" class="flex items-center justify-between">
+        <div class="flex justify-between flex-1 sm:hidden">
+                            <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-default leading-5 rounded-md dark:text-gray-600 dark:bg-gray-800 dark:border-gray-600">
+                    &laquo; Previous
+                </span>
+            
+                            <a href="{% url 'deposit' %}" class="relative inline-flex items-center px-4 py-2 ml-3 text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 rounded-md hover:text-gray-500 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:focus:border-blue-700 dark:active:bg-gray-700 dark:active:text-gray-300">
+                    Next &raquo;
+                </a>
+                    </div>
+
+        <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+            <div>
+                <p class="text-sm text-gray-700 leading-5 dark:text-gray-400">
+                    Showing
+                                            <span class="font-medium">1</span>
+                        to
+                        <span class="font-medium">9</span>
+                                        of
+                    <span class="font-medium">10</span>
+                    results
+                </p>
+            </div>
+
+            <div>
+                <span class="relative z-0 inline-flex rtl:flex-row-reverse shadow-sm rounded-md">
+                    
+                                            <span aria-disabled="true" aria-label="&amp;laquo; Previous">
+                            <span class="relative inline-flex items-center px-2 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-default rounded-l-md leading-5 dark:bg-gray-800 dark:border-gray-600" aria-hidden="true">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                        </span>
+                    
+                    
+                                            
+                        
+                        
+                                                                                                                        <span aria-current="page">
+                                        <span class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-default leading-5 dark:bg-gray-800 dark:border-gray-600">1</span>
+                                    </span>
+                                                                                                                                <a href="{% url 'deposit' %}" class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-500 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-400 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="Go to page 2">
+                                        2
+                                    </a>
+                                                                                                        
+                    
+                                            <a href="{% url 'investments' %}" rel="next" class="relative inline-flex items-center px-2 py-2 -ml-px text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-md leading-5 hover:text-gray-400 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-500 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="Next &amp;raquo;">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                                    </span>
+            </div>
+        </div>
+    </nav>
+
+                </div>
+                    </div>
+    </div>
+
+    <script>
+        function toggleFilters() {
+            const filterSection = document.getElementById('filterSection');
+            const filterIcon = document.getElementById('filterIcon');
+            
+            if (filterSection.classList.contains('hidden')) {
+                filterSection.classList.remove('hidden');
+                filterIcon.style.transform = 'rotate(180deg)';
+            } else {
+                filterSection.classList.add('hidden');
+                filterIcon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+                </main>
+            </div>
+        </div>
+
+        <!-- Enhanced Mobile Bottom Navigation -->
+        <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 lg:hidden z-50 shadow-2xl">
+            <div class="flex justify-around px-3 py-2">
+                <!-- Dashboard -->
+                <a href="{% url 'dashboard' %}" class="flex flex-col items-center py-1.5 px-3 rounded-xl transition-all duration-300 text-gray-500 hover:text-blue-600 hover:bg-blue-50">
+                    <div class="relative">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5 mb-1"></i>
+                                            </div>
+                    <span class="text-xs font-semibold">Home</span>
+                </a>
+
+                <!-- Wallet -->
+                <a href="{% url 'wallet' %}" class="flex flex-col items-center py-1.5 px-3 rounded-xl transition-all duration-300 text-gray-500 hover:text-green-600 hover:bg-green-50">
+                    <div class="relative">
+                        <i data-lucide="wallet" class="w-5 h-5 mb-1"></i>
+                                            </div>
+                    <span class="text-xs font-semibold">Wallet</span>
+                </a>
+
+                <!-- Investments -->
+                <a href="{% url 'deposit' %}" class="flex flex-col items-center py-1.5 px-3 rounded-xl transition-all duration-300 text-white bg-gradient-to-br from-purple-500 to-purple-600 shadow-lg scale-105">
+                    <div class="relative">
+                        <i data-lucide="trending-up" class="w-5 h-5 mb-1"></i>
+                                                    <div class="absolute -top-1 -right-1 w-1.5 h-1.5 bg-white rounded-full"></div>
+                                            </div>
+                    <span class="text-xs font-semibold">Invest</span>
+                </a>
+
+                <!-- Crypto -->
+                <a href="{% url 'crypto' %}" class="flex flex-col items-center py-1.5 px-3 rounded-xl transition-all duration-300 text-gray-500 hover:text-orange-600 hover:bg-orange-50">
+                    <div class="relative">
+                        <i data-lucide="bitcoin" class="w-5 h-5 mb-1"></i>
+                                            </div>
+                    <span class="text-xs font-semibold">Crypto</span>
+                </a>
+
+                <!-- Portfolio -->
+                <a href="{% url 'portfolio' %}" class="flex flex-col items-center py-1.5 px-3 rounded-xl transition-all duration-300 text-gray-500 hover:text-red-600 hover:bg-red-50">
+                    <div class="relative">
+                        <i data-lucide="pie-chart" class="w-5 h-5 mb-1"></i>
+                                            </div>
+                    <span class="text-xs font-semibold">Portfolio</span>
+                </a>
+            </div>
+        </div>
+
+        <script>
+            // Initialize Lucide icons
+            lucide.createIcons();
+            
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function(event) {
+                const notificationsDropdown = document.getElementById('notifications-dropdown');
+                
+                if (!event.target.closest('#notifications-dropdown') && !event.target.closest('button[onclick="toggleNotifications()"]')) {
+                    notificationsDropdown.classList.add('hidden');
+                }
+            });
+
+            function toggleNotifications() {
+                const dropdown = document.getElementById('notifications-dropdown');
+                dropdown.classList.toggle('hidden');
+                
+                if (!dropdown.classList.contains('hidden')) {
+                    loadNotifications();
+                }
+            }
+
+            function markAllNotificationsAsRead() {
+                fetch('notifications/mark-all-read', {
+                    method: 'PATCH',
+                    headers: {
+                        'X-CSRF-TOKEN': 'DsK5U9ljdSn3kwM9wtSVM3N7CxYJzUkLgFRXmC8h',
+                        'Content-Type': 'application/json',
+                    },
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        loadNotifications();
+                        updateNotificationBadge();
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+            }
+
+                    function loadNotifications() {
+            fetch('notifications/api')
+                .then(response => response.json())
+                .then(data => {
+                    const notificationsList = document.getElementById('notifications-list');
+                    
+                    if (data.notifications.length === 0) {
+                        notificationsList.innerHTML = `
+                            <div class="p-3 text-center">
+                                <div class="w-6 h-6 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                    <i data-lucide="bell" class="w-3 h-3 text-gray-400"></i>
+                                </div>
+                                <p class="text-xs text-gray-500">No notifications</p>
+                            </div>
+                        `;
+                    } else {
+                        notificationsList.innerHTML = data.notifications.map(notification => `
+                            <div class="p-3 border-b border-gray-100 hover:bg-gray-50 ${notification.is_read ? 'opacity-60' : ''}">
+                                <div class="flex items-start">
+                                    <div class="w-6 h-6 bg-${notification.color}-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                        <i data-lucide="${notification.icon}" class="w-3 h-3 text-white"></i>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-xs font-medium text-black">${notification.title}</p>
+                                        <p class="text-xs text-gray-500">${notification.message}</p>
+                                        <p class="text-xs text-gray-400 mt-1">${notification.formatted_time}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                    
+                    // Re-initialize Lucide icons for new content
+                    lucide.createIcons();
+                })
+                .catch(error => {
+                    console.error('Error loading notifications:', error);
+                    const notificationsList = document.getElementById('notifications-list');
+                    notificationsList.innerHTML = `
+                        <div class="p-3 text-center">
+                            <div class="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <i data-lucide="alert-circle" class="w-3 h-3 text-red-400"></i>
+                            </div>
+                            <p class="text-xs text-red-500">Failed to load notifications</p>
+                        </div>
+                    `;
+                    lucide.createIcons();
+                });
+            }
+
+            function updateNotificationBadge() {
+                fetch('notifications/unread-count')
+                .then(response => response.json())
+                .then(data => {
+                    const badge = document.getElementById('notification-badge');
+                    if (data.count > 0) {
+                        badge.textContent = data.count;
+                        badge.classList.remove('hidden');
+                    } else {
+                        badge.classList.add('hidden');
+                    }
+                })
+                .catch(error => console.error('Error updating badge:', error));
+            }
+
+            // Load notifications and update badge on page load
+            document.addEventListener('DOMContentLoaded', function() {
+                loadNotifications();
+                updateNotificationBadge();
+                
+                // Update every 30 seconds
+                setInterval(() => {
+                    updateNotificationBadge();
+                }, 30000);
+            });
+        </script>
+<!-- Smartsupp Live Chat script -->
+<script type="text/javascript">
+    var _smartsupp = _smartsupp || {};
+    _smartsupp.key = '9b443f2bb387755cd6afe7464e10555dde313421';
+    window.smartsupp||(function(d) {
+      var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+      s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+      c.type='text/javascript';c.charset='utf-8';c.async=true;
+      c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+    })(document);
+    </script>
+    <noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
+    
+        <!-- Real-time Crypto Updates -->
+        <link rel="stylesheet" href="{% static 'css/stock-animations.css' %}">
+        <script src="{% static 'js/stock-updates.js' %}"></script>
+        <script src="{% static 'js/market-overview.js' %}"></script>
+        <script src="{% static 'js/portfolio-updates.js' %}"></script>
+    </body>
+    {%  endblock content %}
+
+</html>  
